@@ -1,0 +1,18 @@
+{
+  "ost_ssj4": {
+    "sounds": [
+      {
+        "name": "dmz_ssj4fullpower:ost_ssj4",
+        "stream": true
+      }
+    ]
+  },
+  "ost_daimassj4": {
+    "sounds": [
+      {
+        "name": "dmz_ssj4fullpower:ost_daimassj4",
+        "stream": true
+      }
+    ]
+  }
+}

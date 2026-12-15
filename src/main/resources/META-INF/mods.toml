@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="dmz_ssj4fullpower"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="EsePibe01"
+description='''
+Addon para DragonMineZ 2.2.1 (1.20.1 Forge): Super Saiyajin 4 Full Power (SSJ4 GT y SSJ4 Daima) mediante el ritual de Ki Share, con +25% de multiplicador extra, -35% de gasto de Ki por 5 minutos y efecto permanente al 100% de Maestria.
+'''
+
+[[dependencies.dmz_ssj4fullpower]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dmz_ssj4fullpower]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dmz_ssj4fullpower]]
+    modId="dragonminez"
+    mandatory=true
+    versionRange="[2.2.1,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -1,0 +1,23 @@
+{
+  "parent": "dmz_ssj4fullpower:full_power",
+  "display": {
+    "icon": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.dmz_ssj4fullpower.limit_breaker.title"
+    },
+    "description": {
+      "translate": "advancement.dmz_ssj4fullpower.limit_breaker.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "awakened_limit_breaker": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

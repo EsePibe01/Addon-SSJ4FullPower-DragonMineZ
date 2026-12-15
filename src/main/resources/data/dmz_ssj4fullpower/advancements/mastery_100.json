@@ -1,0 +1,23 @@
+{
+  "parent": "dmz_ssj4fullpower:full_power",
+  "display": {
+    "icon": {
+      "item": "minecraft:dragon_breath"
+    },
+    "title": {
+      "translate": "advancement.dmz_ssj4fullpower.mastery_100.title"
+    },
+    "description": {
+      "translate": "advancement.dmz_ssj4fullpower.mastery_100.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "reached_mastery_100": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

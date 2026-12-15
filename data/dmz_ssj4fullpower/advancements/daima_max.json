@@ -1,0 +1,23 @@
+{
+  "parent": "dmz_ssj4fullpower:full_power",
+  "display": {
+    "icon": {
+      "item": "minecraft:crimson_fungus"
+    },
+    "title": {
+      "translate": "advancement.dmz_ssj4fullpower.daima_max.title"
+    },
+    "description": {
+      "translate": "advancement.dmz_ssj4fullpower.daima_max.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "awakened_daima_max": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

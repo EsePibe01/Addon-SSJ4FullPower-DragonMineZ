@@ -1,0 +1,92 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+version = '1.6.0'
+group = 'com.esepibe.dmzssj4fullpower'
+
+base {
+    archivesName = 'DMZ-SSJ4FullPower'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                dmz_ssj4fullpower {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', 'dmz_ssj4fullpower'
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', 'dmz_ssj4fullpower'
+            args '--nogui'
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'dmz_ssj4fullpower.refmap.json'
+    config 'dmz_ssj4fullpower.mixins.json'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'SpongePowered'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    implementation fg.deobf(fileTree(dir: 'libs', include: ['*.jar']))
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version : '1.20.1',
+            forge_version     : '47.3.0',
+            mod_id            : 'dmz_ssj4fullpower',
+            mod_name          : 'DMZ: Super Saiyan 4 Full Power',
+            mod_version       : version
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'   : 'dmz_ssj4fullpower',
+                'Specification-Vendor'  : 'EsePibe01',
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor' : 'EsePibe01',
+                'MixinConfigs'          : 'dmz_ssj4fullpower.mixins.json'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
