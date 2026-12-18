@@ -12,7 +12,11 @@
   "client": [
     "DMZSkinLayerMixin",
     "DMZHairLayerMixin",
-    "AuraBorderRendererMixin"
+    "AuraBorderRendererMixin",
+    "HumanoidArmorLayerMixin",
+    "DMZPlayerArmorLayerMixin",
+    "DMZCustomArmorLayerMixin",
+    "DMZWeightCapeLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -1,3 +1,15 @@
+## [1.6.3]
+- **Capa con peso oculta visualmente en SSJ4 (`DMZWeightCapeLayerMixin`):** la capa pesada de Piccolo también se oculta visualmente al transformarte en cualquier SSJ4 cuando `hideChestplateInSsj4 = true`, sin quitarla de Curios ni perder sus efectos.
+- **Integración cooperativa (Party y World Boss):** los donadores del ritual respetan `PartyManager` y la tregua de World Boss (`WorldBossManager.areTruceAllies`), suman participación en World Boss (`WorldBossContribution.touch`) y la Party recibe aviso al despertar SSJ4 Full Power / Daima Máximo.
+- **Limpieza técnica e idiomas:** eliminada la carpeta `data/` duplicada de la raíz, eliminado el archivo muerto `RadialFormsMixin.java`, limpiado import sin usar en `FullPowerTracker.java` y ampliada la localización a **10 idiomas** (`en_us`, `es_es`, `es_cl`, `es_mx`, `es_ar`, `es_uy`, `es_ve`, `es_ec`, `pt_br`, `pt_pt`).
+
+## [1.6.2]
+- **Fix definitivo de pechera oculta en SSJ4:** enganchados `DMZPlayerArmorLayerMixin` y `DMZCustomArmorLayerMixin` directamente a las capas GeckoLib de DragonMineZ para ocultar visualmente tanto pecheras vanilla/cosméticas como armaduras texturizadas de DBZ (`DbzArmorTextured`) en todas las variantes de SSJ4, sin desequiparlas ni perder defensa.
+
+## [1.6.1]
+- **Pechera oculta visualmente en SSJ4:** al transformarte en cualquier variante de SSJ4 (GT, Full Power, Limit Breaker o Daima), la pechera equipada se oculta solo de manera visual para lucir el pelaje, sin quitarla del inventario ni perder su defensa (`HumanoidArmorLayerMixin`).
+- **Configuración de cliente:** agregada la opción `hideChestplateInSsj4 = true` en `dmz_ssj4fullpower-client.toml`.
+
 # Changelog
 
 ## 1.6.0 (Definitiva)

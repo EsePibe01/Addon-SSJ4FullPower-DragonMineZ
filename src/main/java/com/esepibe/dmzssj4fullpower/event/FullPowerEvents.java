@@ -3,7 +3,11 @@ package com.esepibe.dmzssj4fullpower.event;
 import com.dragonminez.common.init.MainSounds;
 import com.dragonminez.common.network.NetworkHandler;
 import com.dragonminez.common.network.S2C.StatsSyncS2C;
+import com.dragonminez.common.quest.PartyManager;
 import com.dragonminez.common.stats.StatsCapability;
+import com.dragonminez.server.world.worldboss.WorldBossContribution;
+import com.dragonminez.server.world.worldboss.WorldBossManager;
+import com.dragonminez.server.world.worldboss.WorldBossSession;
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.StatsProvider;
 import com.dragonminez.server.events.players.KiShareService;
@@ -374,6 +378,11 @@ public final class FullPowerEvents {
             if (candidate == null || candidate == recipient || !candidate.isAlive() || candidate.isSpectator()) continue;
             if (candidate.level() != recipient.level()) continue;
             if (candidate.distanceToSqr(recipient) > 256.0) continue;
+            if (PartyManager.isInParty(recipient)
+                    && !PartyManager.areInSameParty(recipient, candidate)
+                    && !WorldBossManager.areTruceAllies(recipientId, candidate.getUUID(), recipient.level().getGameTime())) {
+                continue;
+            }
 
             if (requireSaiyan && !FullPowerTracker.isSaiyan(d.data())) {
                 continue;
@@ -634,6 +643,10 @@ public final class FullPowerEvents {
                 if (d != null && d != recipient && d.isAlive()) {
                     appliedDonors++;
                     FullPowerTracker.applyDonorCooldown(d);
+                    WorldBossSession wbSession = WorldBossManager.activeFor(recipient);
+                    if (wbSession != null) {
+                        WorldBossContribution.touch(wbSession.bossKey(), d);
+                    }
                     StatsData dData = StatsProvider.get(StatsCapability.INSTANCE, d).orElse(null);
                     FullPowerTracker.syncToClients(d, dData);
                     if (FullPowerConfig.ENABLE_CHANNEL_SOUNDS.get() && d.level() != null) {
@@ -697,6 +710,15 @@ public final class FullPowerEvents {
         // Awakening announcement is now displayed as a dynamic on-screen DBZ banner via FullPowerAwakenFxS2C.
 
         syncStatsSafe(recipient);
+        if (FullPowerConfig.SEND_MESSAGES.get() && PartyManager.isInParty(recipient)) {
+            String key = "DAIMA".equals(actVariant)
+                    ? "message.dmz_ssj4fullpower.party_awakened_daima"
+                    : "message.dmz_ssj4fullpower.party_awakened_gt";
+            for (ServerPlayer ally : PartyManager.getAllPartyMembers(recipient)) {
+                if (ally == recipient || ally.isSpectator()) continue;
+                ally.displayClientMessage(Component.translatable(key, recipient.getDisplayName()), true);
+            }
+        }
         FullPowerTracker.syncToClients(recipient, data);
     }
 }

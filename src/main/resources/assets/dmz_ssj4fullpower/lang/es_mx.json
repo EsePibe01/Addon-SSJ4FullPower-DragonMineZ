@@ -43,5 +43,7 @@
   "message.dmz_ssj4fullpower.channel_interrupted": "§c§l[SSJ4 FP] §r§c¡Transferencia de Ki interrumpida por un golpe!",
   "message.dmz_ssj4fullpower.donor_self_cooldown": "§c§l[SSJ4 FP] §r§cTienes CD para donar Ki: §e%s",
   "status.dmz_ssj4fullpower.form_lb": "§d§lSSJ 4 Limit Breaker",
-  "status.dmz_ssj4fullpower.form_daima_fp": "§e§lSSJ 4 (D) Full Power"
+  "status.dmz_ssj4fullpower.form_daima_fp": "§e§lSSJ 4 (D) Full Power",
+  "message.dmz_ssj4fullpower.party_awakened_gt": "§6[SSJ4] §e¡%s ha despertado el SSJ4 Full Power!",
+  "message.dmz_ssj4fullpower.party_awakened_daima": "§6[SSJ4] §e¡%s ha despertado el SSJ4 Daima Máximo!"
 }

@@ -5,7 +5,6 @@ import com.esepibe.dmzssj4fullpower.config.FullPowerConfig;
 import com.esepibe.dmzssj4fullpower.network.FullPowerNetwork;
 import com.esepibe.dmzssj4fullpower.network.FullPowerSyncS2C;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;

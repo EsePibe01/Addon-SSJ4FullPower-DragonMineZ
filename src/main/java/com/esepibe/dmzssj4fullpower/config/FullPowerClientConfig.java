@@ -15,6 +15,7 @@ public final class FullPowerClientConfig {
     public static final ForgeConfigSpec.DoubleValue DBZ_HUD_SCALE;
     public static final ForgeConfigSpec.ConfigValue<String> DBZ_HUD_STYLE;
     public static final ForgeConfigSpec.BooleanValue ENABLE_AWAKEN_FX;
+    public static final ForgeConfigSpec.BooleanValue HIDE_CHESTPLATE_IN_SSJ4;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -50,6 +51,9 @@ public final class FullPowerClientConfig {
         ENABLE_AWAKEN_FX = builder
                 .comment("Enable brief DBZ anime camera shake and screen-edge flash when SSJ4 Full Power awakens nearby.")
                 .define("enableAwakenFx", true);
+        HIDE_CHESTPLATE_IN_SSJ4 = builder
+                .comment("Visually hide equipped chestplate armor while transformed into any SSJ4 form (does not remove it from inventory).")
+                .define("hideChestplateInSsj4", true);
         builder.pop();
 
         SPEC = builder.build();
